@@ -1,4 +1,4 @@
-[![Play the UI Library launch video, 30 seconds with sound](assets/launch-video.jpg)](assets/ui-library-launch.mp4)
+https://github.com/user-attachments/assets/b6d9767b-0709-462c-ae4d-20e2b35c7926
 
 # UI Library
 
