@@ -133,7 +133,7 @@ The app keeps every current value in `useState`. Components only show it and rep
 | Component | Use |
 |---|---|
 | `Button`, `ButtonGroup` | Buttons. `primary` for the main action, `outlined` or nothing for others, `danger` for deleting. Add `aria-pressed` when it stays on |
-| `Menu` | Opens a list of actions. Shows “⋯” by default |
+| `Menu` | Opens a list of actions. Shows “⋯” by default. `"divider"` between two actions makes groups. An action can have `isChecked`, `isDisabled` and `shortcut`, which only shows the keys |
 | `Checkbox`, `Switch` | A check box, and a switch that takes effect at once |
 | `SegmentedControl` | Another view of the same content, with 2 to 4 short options |
 | `RadioGroup` | One of a few options, all visible. For longer ones use `direction="column"` |
@@ -180,7 +180,7 @@ The app keeps every current value in `useState`. Components only show it and rep
 
 | Component | Use |
 |---|---|
-| `Toast`, `ToastRegion` | A message that leaves by itself and can offer Undo |
+| `Toast`, `ToastRegion` | A message that leaves by itself and can offer Undo. The time waits while the pointer or the keyboard is on it |
 | `Notice` | A message that stays on the page, such as offline or a failed payment |
 | `ConfirmDialog` | Asks before something happens, such as deleting |
 | `Dialog` | A window over the page. You fill it |
@@ -255,6 +255,7 @@ If something can be undone, do it at once and offer Undo in a toast. Ask with `C
 
 - `onClose` also runs when the app itself sets `isOpen` to `false`, in `SidePanel` too. Only close it there and do nothing else.
 - A closed form keeps half-typed text. To start empty each time, use `{isAdding && <AddForm />}` so the form exists only while it is open.
+- A click outside closes a `Dialog`. For a form, add `isClickOutsideIgnored`, so a stray click does not lose what was typed. `Escape` still closes it.
 - A `Dialog` can open from another `Dialog` or a `SidePanel`. `Escape` closes only the top one.
 
 **A list on the left, content on the right.** Mail, notes, conversations and files all work this way. A wide window shows both, a narrow one shows one at a time, and `onBack` returns to the list.

@@ -11,12 +11,15 @@ type DialogProps = Omit<ComponentProps<"dialog">, "open" | "onClose"> & {
     "aria-label": string;
     /** "list" fits rows that have their own rounded background, "text" fits plain content. */
     contentKind?: "text" | "list";
+    /** For a form, so a click beside it does not lose what was typed. Escape still closes it. */
+    isClickOutsideIgnored?: boolean;
 };
 
 export function Dialog({
     isOpen,
     onClose,
     contentKind = "text",
+    isClickOutsideIgnored = false,
     className = "",
     children,
     ...props
@@ -47,6 +50,10 @@ export function Dialog({
 
     // Selecting text and letting go outside must not close the dialog
     function closeFromBackdrop(event: MouseEvent<HTMLDialogElement>) {
+        if (isClickOutsideIgnored) {
+            return;
+        }
+
         if (pressedBackdrop.current && event.target === event.currentTarget) {
             event.currentTarget.close();
         }
