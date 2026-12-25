@@ -8,6 +8,7 @@ import {
     useRef,
 } from "react";
 import { Button } from "./Button";
+import { Divider } from "./Divider";
 import { FloatingPanel } from "./Floating";
 import { Icon } from "./Icon";
 import { SidebarItem } from "./SidebarItem";
@@ -16,14 +17,23 @@ type MenuAction = {
     label: string;
     icon?: ReactNode;
     variant?: "danger";
+    /** The keys that do the same. It only shows them, the app listens. Not shown on a touch screen. */
+    shortcut?: string;
+    /** For something that is on or off. A tick shows while it is on. */
+    isChecked?: boolean;
+    /** Cannot be used right now. It stays in the list, so people know it exists. */
+    isDisabled?: boolean;
     onClick: () => void;
 };
+
+/** A line between two groups of actions. */
+type MenuDivider = "divider";
 
 type MenuGroup = {
     label: string;
     icon?: ReactNode;
     /** These open beside the row, and the menu stays where it is. */
-    items: MenuAction[];
+    items: (MenuAction | MenuDivider)[];
 };
 
 type MenuProps = Omit<ComponentProps<"button">, "aria-label" | "children"> & {
@@ -32,7 +42,7 @@ type MenuProps = Omit<ComponentProps<"button">, "aria-label" | "children"> & {
     /** Text on the button. Leave it out for a button that is only an icon. */
     children?: ReactNode;
     variant?: ComponentProps<typeof Button>["variant"];
-    items: (MenuAction | MenuGroup)[];
+    items: (MenuAction | MenuGroup | MenuDivider)[];
     "aria-label": string;
     /** Only when the full name is too long to show, such as "More" for "More for The Long Way Back". */
     tooltip?: string;
@@ -98,16 +108,22 @@ export function Menu({
                 className="ui-popover ui-menu"
                 onKeyDown={moveWithArrows}
             >
-                {items.map((item) =>
-                    "items" in item ? (
-                        <Submenu key={item.label} group={item} menuId={id} />
-                    ) : (
-                        <ActionRow key={item.label} action={item} menuId={id} />
-                    ),
-                )}
+                <MenuRows items={items} menuId={id} />
             </FloatingPanel>
         </>
     );
+}
+
+function MenuRows({ items, menuId }: { items: MenuProps["items"]; menuId: string }) {
+    return items.map((item, index) => {
+        if (item === "divider") {
+            return <Divider key={`divider ${index}`} />;
+        }
+        if ("items" in item) {
+            return <Submenu key={item.label} group={item} menuId={menuId} />;
+        }
+        return <ActionRow key={item.label} action={item} menuId={menuId} />;
+    });
 }
 
 function ActionRow({ action, menuId }: { action: MenuAction; menuId: string }) {
@@ -121,6 +137,9 @@ function ActionRow({ action, menuId }: { action: MenuAction; menuId: string }) {
         <SidebarItem
             className={action.variant === "danger" ? "ui-menu-danger" : ""}
             icon={action.icon}
+            shortcut={action.shortcut}
+            disabled={action.isDisabled}
+            aria-pressed={action.isChecked}
             onClick={choose}
         >
             {action.label}
@@ -182,17 +201,15 @@ function Submenu({ group, menuId }: { group: MenuGroup; menuId: string }) {
                 {group.label}
             </SidebarItem>
             <FloatingPanel ref={panelRef} id={id} popover="auto" className="ui-submenu-panel">
-                {group.items.map((item) => (
-                    <ActionRow key={item.label} action={item} menuId={menuId} />
-                ))}
+                <MenuRows items={group.items} menuId={menuId} />
             </FloatingPanel>
         </div>
     );
 }
 
-/** The rows of the list that `element` is in, without those of a list beside it. */
+/** The rows of the list that `element` is in and that can be used, without those of a list beside it. */
 function listRows(element: Element | null): HTMLElement[] {
     const list = element?.closest("[popover]");
     const buttons = [...(list?.querySelectorAll("button") ?? [])];
-    return buttons.filter((button) => button.closest("[popover]") === list);
+    return buttons.filter((button) => button.closest("[popover]") === list && !button.disabled);
 }

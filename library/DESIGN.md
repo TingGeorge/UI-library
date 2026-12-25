@@ -190,7 +190,7 @@ The only distances are `4, 8, 12, 16, 24, 36`:
 |---|---|
 | Normal | No background |
 | Hover | `--ui-hover` for buttons and menu rows, the lighter `--ui-hover-rail` for whole rows on the page and in the sidebar. Inside `@media (hover: hover) and (pointer: fine)` |
-| Pressed | `--ui-pressed` |
+| Pressed | `--ui-pressed`, for whole rows and cards too. A photo fades to .8. What is already selected does not change |
 | A shape that can be chosen but is not | `--ui-surface` with a 1 px `--ui-accent-line`, like an empty checkbox |
 | The selected row | `--ui-selected`. If it only has a name, the weight becomes 500. With two or more lines it does not |
 | The open card, or anything with a frame | The frame becomes `--ui-outline-focus`, without a background |

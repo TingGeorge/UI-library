@@ -467,7 +467,7 @@ export function StatusPage() {
         <>
             <Example
                 title="Toast"
-                note="Slides up and leaves after 6 seconds. The button, the text and the time can change."
+                note="Leaves after 6 seconds, and waits while the pointer or the keyboard is on it. The button, the text and the time can change."
             >
                 <Button variant="outlined" onClick={() => setToastId(toastId + 1)}>
                     Delete a task
@@ -592,7 +592,9 @@ export function SidebarItemPage() {
 }
 
 export function FloatingPage() {
-    const [opened, setOpened] = useState<"text" | "list" | "confirm" | null>(null);
+    const [opened, setOpened] = useState<"text" | "list" | "form" | "confirm" | null>(null);
+    const [areSizesShown, setAreSizesShown] = useState(true);
+    const [name, setName] = useState("Annual budget");
 
     function close() {
         setOpened(null);
@@ -619,12 +621,41 @@ export function FloatingPage() {
                     ]}
                 />
             </Example>
-            <Example title="Dialog" note="Closes with Esc or a click outside.">
+            <Example
+                title="Menu with groups"
+                note="A line between groups, a tick for what is on, gray for what cannot be used now, and the keys that do the same."
+            >
+                <Menu
+                    aria-label="More for this file"
+                    tooltip="More"
+                    items={[
+                        { label: "Rename", icon: <Icon name="compose" />, onClick: doNothing },
+                        { label: "Duplicate", icon: <Icon name="layers" />, shortcut: "⌘ D", onClick: doNothing },
+                        "divider",
+                        {
+                            label: "Show sizes",
+                            icon: <Icon name="rows" />,
+                            isChecked: areSizesShown,
+                            onClick: () => setAreSizesShown(!areSizesShown),
+                        },
+                        { label: "Move", icon: <Icon name="folder" />, isDisabled: true, onClick: doNothing },
+                        "divider",
+                        { label: "Delete", icon: <Icon name="trash" />, variant: "danger", onClick: doNothing },
+                    ]}
+                />
+            </Example>
+            <Example
+                title="Dialog"
+                note="Closes with Esc or a click outside. A form can ignore the click outside, so nothing typed gets lost."
+            >
                 <Button variant="outlined" onClick={() => setOpened("text")}>
                     Text
                 </Button>
                 <Button variant="outlined" onClick={() => setOpened("list")}>
                     List
+                </Button>
+                <Button variant="outlined" onClick={() => setOpened("form")}>
+                    Form
                 </Button>
             </Example>
             <Example
@@ -653,6 +684,19 @@ export function FloatingPage() {
                 <h3>Weekly meeting</h3>
                 <p>Monday, December 21, 09:00 – 10:00</p>
                 <p>Room A</p>
+            </Dialog>
+            <Dialog isOpen={opened === "form"} onClose={close} isClickOutsideIgnored aria-label="Rename">
+                <Stack gap={16}>
+                    <TextField label="Name" value={name} onChange={setName} />
+                    <Stack direction="row" gap={8} justify="end">
+                        <Button variant="outlined" onClick={close}>
+                            Cancel
+                        </Button>
+                        <Button variant="primary" onClick={close}>
+                            Save
+                        </Button>
+                    </Stack>
+                </Stack>
             </Dialog>
             <Dialog isOpen={opened === "list"} onClose={close} contentKind="list" aria-label="Choose a chat">
                 <SidebarItem onClick={close}>East coast color ideas</SidebarItem>

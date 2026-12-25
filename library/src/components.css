@@ -819,6 +819,23 @@
 .ui-date-panel { width: 236px; padding: 12px; }
 .ui-date-panel > .ui-button { width: 100%; margin-top: 6px; color: var(--ui-muted); }
 .ui-menu-danger { color: var(--ui-danger-text); }
+:is(.ui-menu, .ui-submenu-panel) > .ui-divider { width: auto; margin: 6px var(--ui-inset-row); }
+
+/* The room for the tick is always there, so the menu does not get wider when it shows */
+:is(.ui-menu, .ui-submenu-panel) > [aria-pressed]::after {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+:is(.ui-menu, .ui-submenu-panel) > [aria-pressed="false"]::after { visibility: hidden; }
+:is(.ui-menu, .ui-submenu-panel) > [aria-pressed]:has(> kbd)::after { margin-left: 0; }
+:is(.ui-menu, .ui-submenu-panel) > .ui-sidebar-item:disabled { background: none; }
+:is(.ui-menu, .ui-submenu-panel) > .ui-sidebar-item:disabled > kbd { color: inherit; }
 
 .ui-submenu { anchor-name: --ui-submenu; anchor-scope: --ui-submenu; }
 
@@ -1484,6 +1501,8 @@ span.ui-thumbnail { background: color-mix(in srgb, currentColor 13%, light-dark(
     .ui-file-card-open:hover { background: var(--ui-hover-rail); }
 }
 
+.ui-file-card-open:active { background: var(--ui-pressed); }
+
 @media (max-width: 640px) {
     .ui-side-panel-dialog {
         width: 100vw;
@@ -1668,6 +1687,12 @@ span.ui-thumbnail { background: color-mix(in srgb, currentColor 13%, light-dark(
         bottom: calc(100% + 9px);
     }
 }
+
+.ui-table tbody tr:not([data-selected="true"], [data-opened="true"]):has(button.ui-table-open:active) td {
+    background-color: var(--ui-pressed);
+}
+
+.ui-table th button:active { background: var(--ui-pressed); }
 
 @media (max-width: 640px) {
     .ui-crumbs > span { display: none; }
@@ -2319,6 +2344,10 @@ span.ui-thumbnail { background: color-mix(in srgb, currentColor 13%, light-dark(
     .ui-item:has(> :is(button, label)):not([data-opened="true"]):hover { background: var(--ui-hover-rail); }
 }
 
+/* Only when the row or the card itself is pressed, not a button in it */
+.ui-card:has(> header > .ui-card-open:active):not([data-opened="true"]),
+.ui-item:has(> :is(button, label):active):not([data-opened="true"]) { background: var(--ui-pressed); }
+
 /* Little room, on a phone or next to an open panel */
 @container ui-items (max-width: 640px) {
     /* A single small thing still fits next to the text, such as a switch or a button, and so do a few icons.
@@ -2592,6 +2621,8 @@ span.ui-thumbnail { background: color-mix(in srgb, currentColor 13%, light-dark(
     .ui-photos > button:hover img { opacity: .9; }
 }
 
+.ui-photos > button:active img { opacity: .8; }
+
 @media (max-width: 640px) {
     .ui-timeline { --moment-gap: 10px; }
 }
@@ -2803,6 +2834,8 @@ button.ui-photo-card-open { cursor: var(--ui-cursor); }
     button.ui-photo-card-open:hover > img { opacity: .9; }
     .ui-photo-card-action .ui-button:hover { background: var(--ui-surface); }
 }
+
+button.ui-photo-card-open:active > img { opacity: .8; }
 
 .ui-mist { position: relative; display: grid; place-items: center; overflow: hidden; container-type: size; }
 
@@ -3064,6 +3097,17 @@ button.ui-photo-card-open { cursor: var(--ui-cursor); }
     .ui-radios label,
     .ui-toast button { min-height: var(--ui-height-touch); }
     .ui-checkbox { height: var(--ui-height-touch); }
+    .ui-table th button { height: var(--ui-height-touch); }
+    :is(.ui-steps, .ui-fold, .ui-sources-fold) summary { min-height: var(--ui-height-touch); }
+    .ui-sources-fold summary { margin-top: 0; }
+
+    /* The height of the rows now makes the distance between them, and the marks stay in the middle */
+    .ui-steps > ol { margin-top: 0; }
+    .ui-steps > ol > li { padding-bottom: 0; }
+    .ui-steps > ol > .ui-step-next { padding-block: 11px; }
+    .ui-steps > ol > li:not(.ui-step-next) > .ui-mark { margin-top: 13px; }
+    .ui-steps > ol > li:not(:last-child)::after { top: 35px; bottom: -9px; }
+    .ui-steps ul { margin-top: 0; }
     .ui-notice-close { top: 1px; right: 2px; }
     .ui-file-card .ui-button { min-width: 36px; min-height: 38px; }
     .ui-mini-calendar-dates button { min-height: 38px; }
