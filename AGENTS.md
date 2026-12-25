@@ -43,7 +43,7 @@ bun pm pack --destination releases
 Then, in the folder of the app, with the version it wrote:
 
 ```bash
-bun add ui-library@../UI-library/library/releases/ui-library-0.1.19.tgz
+bun add ui-library@../UI-library/library/releases/ui-library-0.1.20.tgz
 ```
 
 Agents only read the instructions of the project they work in. So copy this into the `AGENTS.md` of the app:

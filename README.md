@@ -34,7 +34,7 @@ bun pm pack --destination releases
 Then add the file it wrote, from the folder of your app:
 
 ```bash
-bun add ui-library@../UI-library/library/releases/ui-library-0.1.19.tgz
+bun add ui-library@../UI-library/library/releases/ui-library-0.1.20.tgz
 ```
 
 **Working with an agent?** Give Claude Code, Codex or another coding agent the address of this repository and say what you want to build. [AGENTS.md](AGENTS.md) tells it the rest.

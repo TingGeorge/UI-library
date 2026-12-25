@@ -15,7 +15,7 @@ Build an app from finished components, and it looks consistent by itself. For an
 You need React 19.2 or newer, and a bundler that handles CSS, such as Vite.
 
 ```bash
-bun add ui-library@../UI-library/library/releases/ui-library-0.1.19.tgz
+bun add ui-library@../UI-library/library/releases/ui-library-0.1.20.tgz
 ```
 
 **Bun's own CSS bundler does not work yet.** It rewrites `light-dark()` and drops the styles of selects. Use Vite, or serve `dist/index.css` as it is.

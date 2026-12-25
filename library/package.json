@@ -1,7 +1,7 @@
 {
     "name": "ui-library",
     "private": true,
-    "version": "0.1.19",
+    "version": "0.1.20",
     "description": "A calm, consistent set of React components for desktop-style apps and websites.",
     "license": "MIT",
     "type": "module",
