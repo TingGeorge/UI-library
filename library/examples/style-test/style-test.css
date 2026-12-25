@@ -1,0 +1,182 @@
+:root { --ui-accent: #2f6b52; }
+
+.trail-numbers { font-variant-numeric: tabular-nums; }
+
+.trail-route-box { container: trail-route / inline-size; }
+.trail-route { display: grid; gap: 24px; }
+
+@container trail-route (min-width: 640px) {
+    .trail-route { grid-template-columns: minmax(0, 1fr) 272px; }
+}
+
+.trail-checkpoints { margin: 0; padding: 0; list-style: none; }
+
+.trail-checkpoint {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto 46px;
+    gap: 10px;
+    align-items: center;
+    width: calc(100% + 2 * var(--ui-inset-row));
+    height: 38px;
+    margin: 0 calc(-1 * var(--ui-inset-row));
+    padding: 0 var(--ui-inset-row);
+    border: 0;
+    border-radius: var(--ui-radius-control);
+    background: transparent;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+    cursor: var(--ui-cursor);
+}
+
+.trail-checkpoint > :last-child { text-align: right; }
+.trail-checkpoint:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: -2px; }
+
+/* Looks like the marker on the map, so that the two are seen as one thing */
+.trail-number {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--ui-outline);
+    border-radius: 50%;
+    background: var(--ui-surface);
+    color: var(--ui-ink);
+    font: 500 var(--ui-text-small) / 1 var(--ui-font);
+}
+
+.trail-checkpoint[aria-pressed="true"] > .trail-number {
+    border-color: var(--ui-accent-fill);
+    background: var(--ui-accent-fill);
+    color: var(--ui-on-accent);
+}
+
+.trail-map {
+    --trail-ground: light-dark(#f4f4ef, #232422);
+    --trail-water: light-dark(#dde8ee, #1b2a33);
+    position: relative;
+    align-self: start;
+}
+
+.trail-map svg {
+    display: block;
+    width: 100%;
+    border-radius: var(--ui-radius-panel);
+    background: var(--trail-ground);
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The map shrinks on a phone, its lines do not */
+.trail-map path { vector-effect: non-scaling-stroke; }
+
+.trail-woods { fill: color-mix(in srgb, var(--trail-ground), var(--ui-ink) 4%); }
+.trail-contour { stroke: color-mix(in srgb, var(--trail-ground), var(--ui-ink) 9%); }
+.trail-lake { fill: var(--trail-water); }
+.trail-stream { stroke: var(--trail-water); stroke-width: 3; }
+.trail-line { stroke: var(--ui-accent-line); stroke-width: 3; }
+
+.trail-place,
+.trail-end {
+    position: absolute;
+    color: var(--ui-ink-soft);
+    font-size: var(--ui-text-small);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.trail-place { translate: -50% -50%; }
+
+/* The words start next to the dot, and the dot lies on the end of the line */
+.trail-end { padding-left: 12px; translate: 0 -50%; }
+
+.trail-end::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    translate: -50% -50%;
+    border: 3px solid var(--ui-accent-line);
+    border-radius: 50%;
+    background: var(--ui-surface);
+    box-shadow: 0 0 0 2px var(--ui-surface);
+}
+
+.trail-end[data-end="finish"]::before { background: var(--ui-accent-line); }
+
+.trail-marker {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    translate: -50% -50%;
+    border: 2px solid var(--ui-surface);
+    border-radius: 50%;
+    background: var(--ui-surface);
+    box-shadow: 0 0 0 1px var(--ui-outline), var(--ui-shadow-floating);
+    color: var(--ui-ink);
+    font: 500 var(--ui-text-small) / 1 var(--ui-font);
+    cursor: var(--ui-cursor);
+    touch-action: manipulation;
+    user-select: none;
+}
+
+/* Small to look at, but easy to hit */
+.trail-marker::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+
+.trail-marker:focus-visible { z-index: 2; outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+
+.trail-marker-name {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    box-sizing: border-box;
+    max-width: 200px;
+    padding: 4px 8px;
+    overflow: hidden;
+    border: 1px solid var(--ui-outline);
+    border-radius: var(--ui-radius-control);
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-floating);
+    color: var(--ui-ink);
+    font-size: var(--ui-text-control);
+    font-weight: 400;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.trail-marker-name[data-side="right"] { left: -8px; }
+.trail-marker-name[data-side="left"] { right: -8px; }
+
+.trail-marker:focus-visible .trail-marker-name,
+.trail-marker[aria-pressed="true"] .trail-marker-name { visibility: visible; }
+
+@media (hover: hover) and (pointer: fine) {
+    .trail-checkpoint:hover { background: var(--ui-hover-rail); }
+    .trail-marker:hover { z-index: 3; background: var(--ui-hover); }
+    .trail-marker:hover .trail-marker-name { visibility: visible; }
+}
+
+.trail-checkpoint[aria-pressed="true"] { background: var(--ui-selected); }
+
+.trail-marker:active { background: var(--ui-pressed); }
+
+.trail-marker[aria-pressed="true"] {
+    z-index: 1;
+    background: var(--ui-accent-fill);
+    color: var(--ui-on-accent);
+}
+
+@media (pointer: coarse) {
+    .trail-checkpoint { height: var(--ui-height-touch); }
+    .trail-marker::before { inset: calc((24px - var(--ui-height-touch)) / 2 - 2px); }
+}

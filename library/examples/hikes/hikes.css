@@ -1,0 +1,123 @@
+/* The one colour this app chooses */
+:root { --ui-accent: #b0664b; }
+
+.lights { display: flex; gap: 8px; }
+.lights span { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 .5px #0002; }
+.lights span:nth-child(1) { background: #ff5f57; }
+.lights span:nth-child(2) { background: #febc2e; }
+.lights span:nth-child(3) { background: #28c840; }
+
+/* One hike */
+.hike { display: flex; height: 100%; }
+.hike-story { flex: 1; min-width: 0; overflow: auto; scrollbar-color: var(--ui-scrollbar) transparent; }
+.hike[data-map="side"] .ui-page { padding-bottom: 30vh; }
+.hike[data-map="top"] .ui-page { padding-bottom: 80px; }
+.hike[data-map="top"] .map { height: clamp(260px, 44vh, 420px); }
+
+.hike-side {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 46%;
+    border-left: 1px solid var(--ui-line);
+}
+
+.hike-side .map { flex: 1; min-height: 0; }
+.hike-side .heights { margin: 14px 18px 16px 14px; }
+
+/* Map */
+.map { position: relative; overflow: hidden; background: light-dark(#f4f4ef, #232422); }
+.map svg { position: absolute; inset: 0; }
+.map-ground { will-change: transform; }
+.map path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.map .map-contour { stroke: light-dark(#e2e2d8, #34352f); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.map .map-contour-strong { stroke: light-dark(#d2d2c5, #45463d); }
+.map .map-sea { fill: light-dark(#dde8ee, #1b2a33); stroke: light-dark(#c3d4dd, #2f4552); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.map .map-route-edge { stroke: light-dark(#fff, #1b1b1d); stroke-width: 7; }
+.map .map-route { stroke: color-mix(in oklab, var(--ui-accent-line) 42%, light-dark(#f4f4ef, #232422)); stroke-width: 3; }
+.map .map-route-walked { stroke: var(--ui-accent-line); }
+.map-end { fill: #fff; stroke: var(--ui-accent-line); stroke-width: 2.5; }
+
+.map-photo,
+.map-stop,
+.map-here { position: absolute; translate: -50% -50%; }
+
+.map-photo,
+.map-stop {
+    display: grid;
+    grid-template: 100% / 100%;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: var(--ui-cursor);
+}
+
+.map-photo { z-index: 1; }
+
+.map-photo img {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: var(--ui-shadow-floating);
+    object-fit: cover;
+    transition: scale 180ms ease-out;
+}
+
+.map-photo[aria-current] { z-index: 2; }
+.map-photo[aria-current] img { scale: 1.35; }
+
+.map-stop::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--ui-accent-line);
+}
+
+.map :focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+
+.map-here {
+    width: 12px;
+    height: 12px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--ui-accent-line);
+    box-shadow: var(--ui-shadow-floating);
+    pointer-events: none;
+}
+
+/* Charts */
+.heights { position: relative; height: 128px; touch-action: pan-y; }
+.heights svg { display: block; }
+.heights text { fill: var(--ui-muted); font: 11px var(--ui-font); font-variant-numeric: tabular-nums; }
+.heights .chart-value { fill: var(--ui-ink); font-size: 12px; font-weight: 500; }
+.heights-area { fill: var(--ui-accent-line); opacity: .1; }
+.heights-line { fill: none; stroke: var(--ui-accent-line); stroke-width: 2; stroke-linejoin: round; }
+.heights-dot { fill: var(--ui-accent-line); stroke: var(--ui-surface); stroke-width: 2; }
+.chart-grid { stroke: var(--ui-line); }
+.chart-cross { stroke: var(--ui-track); }
+
+/* Only for the keyboard. The pointer is followed by the box itself */
+.heights-keys { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.heights:has(:focus-visible) { border-radius: 6px; outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+
+.distance { padding-right: 6px; font-variant-numeric: tabular-nums; }
+
+@media (hover: hover) and (pointer: fine) {
+    .map-photo:not([aria-current]):hover img { scale: 1.12; }
+}
+
+@media (max-width: 640px) {
+    .lights { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-photo img { transition: none; }
+}

@@ -1,0 +1,50 @@
+/* The one colour this app chooses */
+:root { --ui-accent: #5b8570; }
+
+.lights { display: flex; gap: 8px; }
+.lights span { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 .5px #0002; }
+.lights span:nth-child(1) { background: #ff5f57; }
+.lights span:nth-child(2) { background: #febc2e; }
+.lights span:nth-child(3) { background: #28c840; }
+
+.header-end { margin-left: auto; }
+.scroller { height: 100%; overflow: auto; scrollbar-color: var(--ui-scrollbar) transparent; }
+.numbers { font-variant-numeric: tabular-nums; }
+.form { width: min(380px, 100%); }
+
+/* Browse */
+.browse { display: grid; gap: 20px 36px; max-width: 1080px; }
+.browse[data-filters="side"] { grid-template-columns: 184px minmax(0, 1fr); }
+
+.filters[data-place="side"] { position: sticky; top: 36px; align-self: start; }
+
+/* One item */
+.item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 24px 36px;
+    align-items: start;
+}
+
+.gallery button { padding: 0; overflow: hidden; border: 0; background: var(--ui-well); cursor: var(--ui-cursor); }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gallery-main { aspect-ratio: 1; border-radius: 12px; }
+.gallery-small { width: 60px; height: 60px; border-radius: 8px; }
+.gallery-small[aria-pressed="true"] { outline: 2px solid var(--ui-accent-line); outline-offset: 2px; }
+.gallery button:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+
+/* Reviews */
+.rating-summary { display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; margin-top: 6px; }
+
+.rating-summary .ui-rating-bars { flex: 1; min-width: 200px; max-width: 320px; }
+.review { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; max-width: 600px; }
+
+@media (hover: hover) and (pointer: fine) {
+    .gallery button:hover img { opacity: .9; }
+}
+
+@media (max-width: 640px) {
+    .lights { display: none; }
+    .header-end { width: 170px; }
+    .item { grid-template-columns: minmax(0, 1fr); }
+}

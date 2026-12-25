@@ -1,0 +1,160 @@
+:root { --ui-accent: #7a6393; }
+
+/* The page */
+
+.booking > main { container: booking / inline-size; }
+
+.booking-parts {
+    display: grid;
+    grid-template-columns: minmax(0, 472px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 36px;
+    row-gap: 16px;
+}
+
+.booking-plan { grid-row: 1 / -1; }
+
+/* Room for all 6 rows from the start, so the total and the button below never move */
+.booking-picks { min-height: 326px; outline: none; }
+
+.booking-checkout {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ui-line);
+}
+
+.booking-total { font-variant-numeric: tabular-nums; }
+
+.picked-seat-price { font-variant-numeric: tabular-nums; }
+
+/* The plan */
+
+.seat-plan {
+    /* The room around a mark belongs to its button, so two seats never leave a gap that does nothing */
+    --seat-inset: 2px;
+    --seat-pitch: 32px;
+    --seat-aisle: 28px;
+    display: grid;
+    gap: 16px;
+    max-width: calc(14 * var(--seat-pitch) + var(--seat-aisle) - 2 * var(--seat-inset));
+}
+
+.seat-stage {
+    display: grid;
+    place-items: center;
+    height: var(--ui-height-row);
+    border-radius: var(--ui-radius-control);
+    background: var(--ui-well);
+}
+
+.seat-group-name { margin-bottom: 4px; }
+
+.seat-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) var(--seat-aisle) repeat(7, minmax(0, 1fr));
+    margin: 0 calc(-1 * var(--seat-inset));
+}
+
+.seat-row-name {
+    grid-area: 1 / 8;
+    place-self: center;
+}
+
+.seat {
+    display: grid;
+    grid-row: 1;
+    place-items: center;
+    min-width: 0;
+    height: var(--seat-pitch);
+    padding: 0 var(--seat-inset);
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: var(--ui-cursor);
+    touch-action: manipulation;
+}
+
+.seat .seat-mark { width: 100%; }
+
+.seat-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    width: 28px;
+    aspect-ratio: 1;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: var(--ui-text-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.seat-mark svg {
+    width: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.seat-legend .seat-mark { width: 16px; border-radius: 4px; }
+.seat-legend .seat-mark svg { width: 12px; }
+
+/* The number of a seat shows when it is pointed at or picked, 140 of them at once would hide the plan */
+.seat-mark[data-state="free"] { border-color: var(--ui-accent-line); color: transparent; }
+.seat-mark[data-state="locked"] { border-color: var(--ui-outline); color: transparent; }
+.seat-mark[data-state="taken"] { background: var(--ui-hover); color: transparent; }
+.seat-mark[data-state="picked"] {
+    border-color: var(--ui-accent-line);
+    background: var(--ui-accent-fill);
+    color: var(--ui-on-accent);
+}
+
+.seat-mark[data-state="free"] svg { color: var(--ui-ink-soft); }
+.seat-mark:is([data-state="locked"], [data-state="taken"]) svg { color: var(--ui-disabled); }
+
+@media (hover: hover) and (pointer: fine) {
+    .seat:hover .seat-mark[data-state="free"] { background: var(--ui-hover); color: var(--ui-ink); }
+}
+
+.seat:active .seat-mark[data-state="free"] { background: var(--ui-pressed); color: var(--ui-ink); }
+
+.seat:focus-visible { outline: none; }
+.seat:focus-visible .seat-mark { outline: 2px solid var(--ui-focus); outline-offset: 1px; }
+.seat:focus-visible .seat-mark[data-state="free"] { color: var(--ui-ink); }
+.seat:focus-visible .seat-mark:is([data-state="locked"], [data-state="taken"]) { color: var(--ui-muted); }
+
+/* No room for two columns */
+@container booking (max-width: 700px) {
+    .booking-parts { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 24px; }
+    .booking-plan { grid-row: auto; }
+    .booking-picks { min-height: 0; }
+
+    /* The plan fills a phone, so the total and the button stay in sight below it */
+    .booking-checkout {
+        position: sticky;
+        bottom: 0;
+        grid-template-columns: auto minmax(0, 200px);
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        background: var(--ui-surface);
+    }
+
+    .seat-plan { --seat-aisle: 24px; }
+    .seat { scroll-margin-bottom: 96px; }
+}
+
+@container booking (max-width: 460px) {
+    .seat { height: 28px; }
+    .seat-mark { font-size: 11px; }
+    .seat-mark svg { width: 14px; }
+}
+
+@media (pointer: coarse) {
+    .seat { height: var(--ui-height-touch); }
+}

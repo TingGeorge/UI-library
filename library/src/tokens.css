@@ -1,0 +1,127 @@
+/* What an app may choose. It is in a layer, so the app's own :root wins whichever file loads first */
+@layer ui-choices {
+    :root {
+        /* Main buttons and everything that is on, chosen or done */
+        --ui-accent: #28282b;
+
+        /* Desktop apps keep the arrow. A website can set this to pointer */
+        --ui-cursor: default;
+    }
+}
+
+/* The style itself. The same in every app, so do not change these from outside */
+:root {
+    /* Light unless the app asks for something else on <html> */
+    color-scheme: light;
+
+    --ui-ink: light-dark(#28282b, #ececee);
+    --ui-ink-soft: light-dark(#47474c, #c9c9ce);
+    --ui-muted: light-dark(#696b71, #a1a2a9);
+    --ui-muted-soft: light-dark(#707277, #999aa1);
+    --ui-disabled: light-dark(#a5a5ab, #68696f);
+    --ui-placeholder: light-dark(#8a8a91, #86878e);
+
+    /* These follow from the app's colour, so that any colour stays easy to see.
+       In oklab: oklch loses the hue of colours that are almost grey, such as the default */
+
+    /* On dark, a colour gets lighter until it stands out. A dark grey such as the default turns pearl white */
+    --ui-is-dark-grey: clamp(0, (.02 - max(a, -1 * a, b, -1 * b)) * 1000000, 1) * clamp(0, (.5 - l) * 1000000, 1);
+    --ui-accent-lifted: oklab(from var(--ui-accent) max(l, .54, .955 * var(--ui-is-dark-grey)) a b);
+
+    /* Never so light that a button disappears on the white panel */
+    --ui-accent-fill: light-dark(oklab(from var(--ui-accent) min(l, .92) a b), var(--ui-accent-lifted));
+    /* Thin lines and shapes without text need more contrast than a filled button */
+    --ui-accent-line: light-dark(
+        oklab(from var(--ui-accent) min(l, .62) a b),
+        oklab(from var(--ui-accent) max(l, .7, .955 * var(--ui-is-dark-grey)) a b)
+    );
+    /* White on a dark colour, dark on a light one. The big number leaves nothing in between */
+    --ui-on-accent: light-dark(
+        oklab(from var(--ui-accent) clamp(.2, (.6 - l) * 1000000, 1) 0 0),
+        oklab(from var(--ui-accent-lifted) clamp(.2, (.6 - l) * 1000000, 1) 0 0)
+    );
+
+    --ui-danger: #d4373c;
+    --ui-on-danger: #ffffff;
+    --ui-danger-text: light-dark(#b92b30, #f58a8c);
+
+    /* Needs attention, but nothing is broken: late, or close to a limit */
+    --ui-warning: #e08a2c;
+
+    --ui-surface: light-dark(#ffffff, #1b1b1d);
+    /* What floats. A shadow does not show on dark, so there it is a step lighter than the page */
+    --ui-raised: light-dark(#ffffff, #252528);
+    --ui-rail: light-dark(#f8f8f8, #141416);
+    --ui-hover-rail: light-dark(#f2f2f2, #252527);
+    --ui-hover: light-dark(#ededed, #303033);
+    --ui-selected: light-dark(#ededed, #343437);
+    --ui-pressed: light-dark(#e4e4e5, #3e3e42);
+    --ui-track: light-dark(#c4c4ca, #56575d);
+    --ui-well: light-dark(#f1f1f3, #29292c);
+
+    /* The part that slides or turns: the knob of a switch, the chosen option of a segmented control */
+    --ui-knob: light-dark(#ffffff, #ececee);
+    --ui-segment: light-dark(#ffffff, #45454a);
+
+    /* Short messages over everything else */
+    --ui-inverse: light-dark(#28282b, #3e3e43);
+
+    --ui-line: light-dark(#eaeaea, #37373a);
+    --ui-outline: light-dark(#dedee1, #47474c);
+    --ui-outline-focus: light-dark(#8f9094, #8f9097);
+    --ui-focus: light-dark(#2f6fdf, #6a9ff5);
+    --ui-backdrop: light-dark(#18182022, #00000059);
+    --ui-scrollbar: light-dark(#d4d4d8, #4c4c52);
+
+    /* Marks behind text: a source that was opened, and words that were added */
+    --ui-mark: light-dark(#fbefc9, #443a20);
+    --ui-added: light-dark(#dff0e4, #21412d);
+
+    --ui-radius-control: 7px;
+    --ui-radius-panel: 10px;
+
+    --ui-gap-row: 3px;
+    --ui-gap-panel: 6px;
+    --ui-inset-row: 10px;
+    --ui-inset-panel: 16px;
+
+    --ui-height-row: 30px;
+    --ui-height-control: 32px;
+    --ui-height-touch: 42px;
+    --ui-width-sidebar: 236px;
+
+    --ui-font: Inter, -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+    --ui-font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --ui-text-small: 12px;
+    --ui-text-control: 13px;
+    --ui-text-body: 14px;
+    --ui-text-title: 17px;
+    --ui-text-display: 24px;
+
+    --ui-shadow-floating:
+        0 1px 3px light-dark(#10162112, #00000059),
+        0 5px 18px -3px light-dark(#1016211f, #00000080);
+}
+
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="system"] { color-scheme: light dark; }
+
+/* For people who ask their computer for more contrast. Nobody else sees a difference */
+@media (prefers-contrast: more) {
+    :root {
+        --ui-accent-fill: light-dark(
+            oklab(from var(--ui-accent) min(l, .5) a b),
+            oklab(from var(--ui-accent) max(l, .8, .955 * var(--ui-is-dark-grey)) a b)
+        );
+        --ui-on-accent: light-dark(#ffffff, #141416);
+        --ui-muted: light-dark(#47474c, #d0d0d5);
+        --ui-muted-soft: light-dark(#47474c, #d0d0d5);
+        --ui-placeholder: light-dark(#5c5d63, #b4b5bb);
+        --ui-disabled: light-dark(#74767b, #94959b);
+        --ui-track: light-dark(#74767b, #94959b);
+        --ui-line: light-dark(#a5a5ab, #6f7076);
+        --ui-outline: light-dark(#74767b, #a1a2a9);
+        --ui-outline-focus: light-dark(#28282b, #ececee);
+        --ui-scrollbar: light-dark(#74767b, #94959b);
+    }
+}

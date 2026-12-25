@@ -1,0 +1,88 @@
+.lights { display: flex; gap: 8px; }
+.lights span { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 .5px #0002; }
+.lights span:nth-child(1) { background: #ff5f57; }
+.lights span:nth-child(2) { background: #febc2e; }
+.lights span:nth-child(3) { background: #28c840; }
+
+progress {
+    appearance: none;
+    height: 5px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 3px;
+    background: var(--ui-pressed);
+}
+
+progress::-webkit-progress-bar { background: var(--ui-pressed); }
+progress::-webkit-progress-value { border-radius: 3px; background: var(--ui-ink); transition: inline-size 160ms linear; }
+progress::-moz-progress-bar { border-radius: 3px; background: var(--ui-ink); }
+
+.storage { display: grid; gap: 7px; margin-top: auto; padding: 20px 10px 0; color: var(--ui-muted); font-size: var(--ui-text-small); }
+.storage progress { width: 100%; }
+.upload { width: 90px; }
+
+/* Header */
+.header-end { display: flex; flex: none; align-items: center; gap: 8px; margin-left: auto; }
+
+/* Page */
+.files { display: flex; height: 100%; }
+.files-main {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 16px 90px;
+    overflow: auto;
+    box-sizing: border-box;
+    scrollbar-color: var(--ui-scrollbar) transparent;
+}
+
+.open { min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: var(--ui-cursor); }
+
+.thumbnail { display: grid; flex: none; place-items: center; object-fit: cover; }
+.thumbnail svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.grid .ui-button { color: var(--ui-placeholder); }
+.grid .ui-button:hover { color: var(--ui-ink); }
+.star[aria-pressed="true"], .ui-table td .star[aria-pressed="true"], .grid .star[aria-pressed="true"] { color: #e0a429; }
+
+/* Thumbnails */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px 14px; margin: 10px 0 0; padding: 0; list-style: none; }
+.grid li { min-width: 0; }
+.grid .open { display: block; width: 100%; border-radius: var(--ui-radius-panel); outline-offset: 2px; }
+.grid .open:focus-visible { outline: 2px solid var(--ui-focus); }
+.grid .thumbnail { width: 100%; height: 128px; box-sizing: border-box; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-panel); }
+.grid span.thumbnail { background: color-mix(in srgb, currentColor 8%, var(--ui-surface)); }
+.grid .thumbnail svg { width: 34px; stroke-width: 1.3; }
+.grid [data-opened="true"] .thumbnail { border-color: var(--ui-ink); }
+.grid li > div { display: flex; align-items: center; margin-top: 4px; padding-left: 4px; }
+.grid li > div > span { display: grid; flex: 1; min-width: 0; font-size: var(--ui-text-control); }
+.grid small { color: var(--ui-muted); font-size: var(--ui-text-small); }
+.grid .upload { margin: 7px 0; }
+
+/* Details */
+.details .thumbnail { width: 100%; height: 200px; margin-bottom: 18px; box-sizing: border-box; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-panel); }
+.details span.thumbnail { background: color-mix(in srgb, currentColor 8%, var(--ui-surface)); }
+.details .thumbnail svg { width: 44px; stroke-width: 1.2; }
+.details dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 24px; margin: 0; font-size: var(--ui-text-control); line-height: 1.5; }
+.details dt { color: var(--ui-muted); }
+.details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; text-align: right; }
+
+.rename { display: grid; gap: 20px; }
+.rename > div:last-child { display: flex; justify-content: flex-end; gap: 8px; }
+
+@media (hover: hover) and (pointer: fine) {
+    .grid .open:hover .thumbnail { border-color: var(--ui-outline-focus); }
+}
+
+@media (max-width: 1000px) {
+    .header-end .ui-search { width: 140px; }
+}
+
+@media (max-width: 640px) {
+    .lights { display: none; }
+    .files-main { padding-inline: 8px; }
+    .header-end { gap: 6px; }
+    .header-end .ui-search { width: 42px; padding-left: 12px; }
+    .header-end .ui-search:is(:focus-within, :has(input:not(:placeholder-shown))) { width: 150px; }
+    .header-end .ui-segmented { display: none; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

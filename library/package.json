@@ -1,0 +1,45 @@
+{
+    "name": "ui-library",
+    "private": true,
+    "version": "0.1.19",
+    "description": "A calm, consistent set of React components for desktop-style apps and websites.",
+    "license": "MIT",
+    "type": "module",
+    "files": [
+        "dist/index.js",
+        "dist/index.css",
+        "dist/types",
+        "src",
+        "!src/*.check.ts",
+        "DESIGN.md"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/types/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc --noEmit && vite build --config vite.package.config.ts && tsc -p tsconfig.package.json",
+        "package": "bun run build && bun pm version patch --no-git-tag-version && bun pm pack --destination releases",
+        "showcase": "vite build --outDir dist/showcase",
+        "typecheck": "tsc --noEmit"
+    },
+    "peerDependencies": {
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0"
+    },
+    "devDependencies": {
+        "@types/react": "19.3.0",
+        "@types/react-dom": "19.3.0",
+        "@vitejs/plugin-react": "5.2.0",
+        "react": "19.3.0",
+        "react-dom": "19.3.0",
+        "typescript": "5.9.3",
+        "vite": "7.3.6"
+    }
+}

@@ -1,0 +1,10 @@
+/* Only the three fake window buttons. Everything else on the page comes from the library */
+.lights { display: flex; gap: 8px; }
+.lights span { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 .5px #0002; }
+.lights span:nth-child(1) { background: #ff5f57; }
+.lights span:nth-child(2) { background: #febc2e; }
+.lights span:nth-child(3) { background: #28c840; }
+
+@media (max-width: 520px) {
+    .lights { display: none; }
+}

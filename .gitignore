@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+dist/
+library/releases/
+
+# Working notes, only on the computer of the author
+.claude/
+CLAUDE.local.md
+docs/
+design/
