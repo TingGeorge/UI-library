@@ -1,3 +1,5 @@
+[![Play the UI Library launch video, 30 seconds with sound](assets/launch-video.jpg)](assets/ui-library-launch.mp4)
+
 # UI Library
 
 A calm, consistent set of React components for desktop-style apps and websites. Pick one main color, and everything else already fits together.
