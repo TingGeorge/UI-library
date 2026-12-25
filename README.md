@@ -1,10 +1,8 @@
-https://github.com/user-attachments/assets/b6d9767b-0709-462c-ae4d-20e2b35c7926
-
 # UI Library
 
 A calm, consistent set of React components for desktop-style apps and websites. Pick one main color, and everything else already fits together.
 
-![Twelve different apps made with UI Library](assets/overview.jpg)
+https://github.com/user-attachments/assets/b6d9767b-0709-462c-ae4d-20e2b35c7926
 
 ## Features
 
@@ -14,6 +12,10 @@ A calm, consistent set of React components for desktop-style apps and websites. 
 - **Light and dark.** Switch with one attribute, or follow the computer.
 - **Works with the keyboard** and at phone width.
 - **No dependencies** besides React. Styles come along with the import.
+
+## Made with UI Library
+
+![Twelve different apps made with UI Library](assets/overview.jpg)
 
 ## Installation
 
