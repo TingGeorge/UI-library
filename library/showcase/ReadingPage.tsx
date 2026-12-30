@@ -6,6 +6,7 @@ import {
     Composer,
     Fold,
     FullView,
+    Icon,
     ItemList,
     ItemRow,
     Message,
@@ -18,6 +19,7 @@ import {
     Stack,
     StatusMark,
     Text,
+    useMediaQuery,
 } from "../src";
 import { Example } from "./pages";
 
@@ -145,7 +147,8 @@ function Practice() {
 }
 
 function Conversation() {
-    const [openId, setOpenId] = useState("tomas");
+    const isNarrow = useMediaQuery("(max-width: 760px)");
+    const [openId, setOpenId] = useState(isNarrow ? undefined : "tomas");
     const [search, setSearch] = useState("");
     const [draft, setDraft] = useState("");
     const [lines, setLines] = useState(["The cabin is ours from March 14 to 16."]);
@@ -168,50 +171,63 @@ function Conversation() {
     return (
         <div className="panes-demo">
             <Panes>
-                <Pane
-                    width={260}
-                    header={
-                        <SearchField aria-label="Search messages" value={search} onChange={setSearch} style={{ width: "100%" }} />
-                    }
-                >
-                    <div style={{ padding: "0 16px 16px" }}>
-                        <ItemList>
-                            {found.map(({ id, name, note, time, isNew }) => (
-                                <ItemRow
-                                    key={id}
-                                    mark={<Avatar name={name} />}
-                                    name={name}
-                                    note={note}
-                                    detail={time}
-                                    isNew={isNew}
-                                    isOpen={id === openId}
-                                    onOpen={() => setOpenId(id)}
+                {!(isNarrow && openId) && (
+                    <Pane
+                        width={isNarrow ? undefined : 260}
+                        header={
+                            <SearchField aria-label="Search messages" value={search} onChange={setSearch} style={{ width: "100%" }} />
+                        }
+                    >
+                        <div style={{ padding: "0 16px 16px" }}>
+                            <ItemList>
+                                {found.map(({ id, name, note, time, isNew }) => (
+                                    <ItemRow
+                                        key={id}
+                                        mark={<Avatar name={name} />}
+                                        name={name}
+                                        note={note}
+                                        detail={time}
+                                        isNew={isNew}
+                                        isOpen={id === openId}
+                                        onOpen={() => setOpenId(id)}
+                                    />
+                                ))}
+                            </ItemList>
+                        </div>
+                    </Pane>
+                )}
+                {!(isNarrow && !openId) && (
+                    <Pane
+                        key={openId}
+                        header={
+                            isNarrow && (
+                                <Button
+                                    icon={<Icon name="previous" />}
+                                    aria-label="Back to the list"
+                                    onClick={() => setOpenId(undefined)}
                                 />
-                            ))}
-                        </ItemList>
-                    </div>
-                </Pane>
-                <Pane
-                    key={openId}
-                    isFollowingEnd
-                    footer={<Composer value={draft} onChange={setDraft} onSend={send} placeholder="Write a message" />}
-                >
-                    <Page width="narrow">
-                        <Stack gap={16}>
-                            {lines.map((line, index) => (
-                                <Message
-                                    key={index}
-                                    isOwn={index % 2 === 1}
-                                    mark={index % 2 === 0 ? <Avatar name="Tomas Reed" /> : undefined}
-                                    name={index === 0 ? "Tomas Reed" : undefined}
-                                    detail={index === 0 ? "08:12" : undefined}
-                                >
-                                    {line}
-                                </Message>
-                            ))}
-                        </Stack>
-                    </Page>
-                </Pane>
+                            )
+                        }
+                        isFollowingEnd
+                        footer={<Composer value={draft} onChange={setDraft} onSend={send} placeholder="Write a message" />}
+                    >
+                        <Page width="narrow">
+                            <Stack gap={16}>
+                                {lines.map((line, index) => (
+                                    <Message
+                                        key={index}
+                                        isOwn={index % 2 === 1}
+                                        mark={index % 2 === 0 ? <Avatar name="Tomas Reed" /> : undefined}
+                                        name={index === 0 ? "Tomas Reed" : undefined}
+                                        detail={index === 0 ? "08:12" : undefined}
+                                    >
+                                        {line}
+                                    </Message>
+                                ))}
+                            </Stack>
+                        </Page>
+                    </Pane>
+                )}
             </Panes>
         </div>
     );

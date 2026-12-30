@@ -2,6 +2,7 @@ import { type HTMLAttributes, type ReactNode, useEffect, useRef } from "react";
 import { Button } from "./Button";
 import { Dialog } from "./Floating";
 import { Icon } from "./Icon";
+import { Leaving } from "./Leaving";
 import { useFollowEnd } from "./useFollowEnd";
 import { useWords } from "./words";
 
@@ -37,6 +38,7 @@ export function SidePanel({
 }: SidePanelProps) {
     const words = useWords();
     const { scrollRef, contentRef } = useFollowEnd(isFollowingEnd && isOpen);
+    const panelRef = useFocusReturn(isOpen && !isOverlay, title);
     const content = (
         <>
             <header className="ui-side-panel-top">
@@ -68,35 +70,42 @@ export function SidePanel({
         );
     }
     return (
-        isOpen && (
-            <PanelBeside {...props} className={`ui-side-panel ${className}`} aria-label={title}>
-                {content}
-            </PanelBeside>
-        )
+        <Leaving>
+            {isOpen && (
+                <aside {...props} ref={panelRef} className={`ui-side-panel ${className}`} aria-label={title}>
+                    {content}
+                </aside>
+            )}
+        </Leaving>
     );
 }
 
-/** Gives the focus back to what opened it, which a dialog does by itself. */
-function PanelBeside(props: HTMLAttributes<HTMLElement> & { "aria-label": string }) {
+/** Gives the focus back to what opened the panel, which a dialog does by itself. */
+function useFocusReturn(isOpen: boolean, title: string) {
     const panelRef = useRef<HTMLElement>(null);
     const openerRef = useRef<Element>(null);
-    const title = props["aria-label"];
 
     // Another row can be opened while the panel stays
     useEffect(() => {
-        if (!panelRef.current?.contains(document.activeElement)) {
+        if (isOpen && !panelRef.current?.contains(document.activeElement)) {
             openerRef.current = document.activeElement;
         }
-    }, [title]);
+    }, [isOpen, title]);
 
+    // As soon as it starts to leave, so the next key already reaches the page
     useEffect(() => {
+        if (!isOpen) {
+            return;
+        }
+
         return () => {
-            const isFocusLost = document.activeElement === document.body;
+            const focused = document.activeElement;
+            const isFocusLost = focused === document.body || panelRef.current?.contains(focused);
             if (isFocusLost && openerRef.current instanceof HTMLElement) {
                 openerRef.current.focus({ preventScroll: true });
             }
         };
-    }, []);
+    }, [isOpen]);
 
-    return <aside ref={panelRef} {...props} />;
+    return panelRef;
 }

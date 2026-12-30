@@ -168,7 +168,14 @@ The only distances are `4, 8, 12, 16, 24, 36`:
 ## 5. Corners, lines and shadows
 
 - Buttons, fields and rows use `--ui-radius-control` (7), panels `--ui-radius-panel` (10), and cards 12. Very small things, such as tags, use 5. Only avatars, dots and position marks on a picture are round. Tiles in a tight grid use 5.
-- **Nested corners run parallel.** Outer radius = inner radius + padding + border. For example, 7 + 6 + 1 = 14.
+- **Nested corners run parallel.** Outer radius = inner radius + padding + border. For example, 7 + 6 + 1 = 14. Round up to 4 when the sum gives less, because a smaller corner looks sharp next to the others.
+- **Corners bend slowly, like the ones on a phone.** Write both lines below for every rectangle. Browsers that cannot draw this shape show a normal round corner in the same size. Circles, bars and anything with `border-radius: 50%` stay as they are.
+
+```css
+border-radius: calc(var(--ui-radius-control) * var(--ui-corner-scale));
+corner-shape: squircle;
+```
+
 - Lines are always 1 px, in `--ui-line` or `--ui-outline`. No black, thick or dashed lines as decoration.
 - Separate with white space first, then with a thin line, and with a frame last. Do not frame every part, and do not put frames inside frames.
 - **Something you can choose does not always need a frame.** A select in a message box, or a small option next to a title, is only gray words, without a frame or an arrow. A gray background shows on hover. Keep frames for rows of settings and forms.
@@ -222,9 +229,10 @@ If a selection can be cleared, a second click or `Escape` clears it. When people
 
 - Motion only explains what changed: a switch slides, a panel comes in from the side, a bar grows. Nothing moves just to look nice.
 - 120 to 260 milliseconds, `ease-out`. Small things are fast and large things slower. No bounce.
+- What comes in by itself also leaves the same way, a little faster. A toast rises 8 px and sinks again, and a side panel slides 10 px. Everything else that closes is gone at once.
 - Menus, page changes and anything from the keyboard appear at once.
 - Animate `transform`, `translate`, `scale` and `opacity` first, because they stay smooth.
-- Always add `@media (prefers-reduced-motion: reduce)` and turn the motion off there.
+- Always add `@media (prefers-reduced-motion: reduce)` and turn the motion off there. A short fade may stay.
 
 ## 9. Charts, maps and other drawings
 
@@ -321,7 +329,8 @@ export function Distance({ name, value, isSelected = false, onClick }: DistanceP
     min-height: var(--ui-height-row);
     padding: 0 var(--ui-inset-row);
     border: 0;
-    border-radius: var(--ui-radius-control);
+    border-radius: calc(var(--ui-radius-control) * var(--ui-corner-scale));
+    corner-shape: squircle;
     background: transparent;
     color: var(--ui-ink);
     font: var(--ui-text-body) / 1.5 var(--ui-font);

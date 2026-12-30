@@ -108,10 +108,10 @@ export function TokenPage() {
                 title="Corners and shadows"
                 note="Outer radius = inner radius + padding + border, so the two curves stay parallel."
             >
-                <div className="radius" style={{ borderRadius: "var(--ui-radius-control)" }}>
+                <div className="radius" style={{ borderRadius: "calc(var(--ui-radius-control) * var(--ui-corner-scale))" }}>
                     Button 7
                 </div>
-                <div className="radius" style={{ borderRadius: "var(--ui-radius-panel)" }}>
+                <div className="radius" style={{ borderRadius: "calc(var(--ui-radius-panel) * var(--ui-corner-scale))" }}>
                     Panel 10
                 </div>
                 <FloatingPanel className="radius">Floating 14</FloatingPanel>
