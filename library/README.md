@@ -22,6 +22,8 @@ bun add ui-library@../UI-library/library/releases/ui-library-0.1.22.tgz
 
 Use the real path on your computer and the newest file in `releases/`. When that folder is missing, run `bun install`, `bun run build` and `bun pm pack --destination releases` in `library/`. **To update, run the same line** and restart the development server. Keep `ui-library@` in front, or two versions stay installed.
 
+**An update does not break your app** as long as the first two numbers stay the same, such as from 0.1.19 to 0.1.22. Names and options that worked keep working, and your editor crosses out the ones that have a better replacement. Classes that start with `ui-` and the HTML inside a component can change at any time.
+
 The import sets the font, the text color and the background. The CSS of your app only picks one main color:
 
 ```css
@@ -201,7 +203,7 @@ The app keeps every current value in `useState`. Components only show it and rep
 | `ChangedText` | Marks changed words. For things that are not running text, such as a recipe or a set of options, compare line by line with it |
 | `TextPopup` | A floating panel that follows some text, for your own selection tools |
 
-Helpers: `highlightText` marks words on the page, `sliceRange` takes a part of a range, `WordsProvider` replaces the built-in words, for example with another language, and `useMediaQuery` tells whether the window is wide enough.
+Helpers: `highlightText` marks words on the page, `sliceRange` takes a part of a range, `WordsProvider` replaces the built-in words, for example with another language (give your own list the type `Partial<Words>`, because updates add words), and `useMediaQuery` tells whether the window is wide enough.
 
 ## 4. Recipes
 

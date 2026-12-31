@@ -26,9 +26,10 @@
     "scripts": {
         "dev": "vite",
         "build": "tsc --noEmit && vite build --config vite.package.config.ts && tsc -p tsconfig.package.json",
-        "package": "bun run build && bun pm version patch --no-git-tag-version && bun pm pack --destination releases",
+        "package": "bun run compat && bun run build && bun pm version patch --no-git-tag-version && bun pm pack --destination releases",
         "showcase": "vite build --outDir dist/showcase",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc --noEmit",
+        "compat": "bun compat/compare.check.ts && bun compat/check.ts"
     },
     "peerDependencies": {
         "react": "^19.2.0",
