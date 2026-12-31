@@ -16,7 +16,7 @@ h1 { flex: none; }
 .quick-add input, .detail-title {
     min-width: 0;
     flex: 1;
-    padding: 0 8px;
+    padding: 0 8px 1px;
     border: 0;
     outline: 0;
     background: transparent;
@@ -57,7 +57,7 @@ h1 { flex: none; }
     cursor: var(--ui-cursor);
 }
 
-.row-open { display: flex; align-items: center; gap: 12px; align-self: stretch; }
+.row-open { display: flex; align-items: center; gap: 12px; align-self: stretch; line-height: var(--ui-line-control); }
 .row-open > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .row-open .tags { margin-left: auto; padding-right: 6px; }
 .row:has(.row-open:focus-visible) { outline: 2px solid var(--ui-focus); outline-offset: -2px; }

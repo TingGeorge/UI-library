@@ -101,6 +101,9 @@
     --ui-text-title: 17px;
     --ui-text-display: 24px;
 
+    /* The line height of one line in a button, field or row. It keeps the text in the middle */
+    --ui-line-control: 20px;
+
     /* Six layers. The further away, the softer */
     --ui-shadow-floating:
         0 1px 2px -1px light-dark(#10162114, #0000005c),
