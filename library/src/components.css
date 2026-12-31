@@ -79,8 +79,8 @@
 }
 
 .ui-text { margin: 0; color: var(--ui-ink); font: 400 var(--ui-text-body) / 1.5 var(--ui-font); }
-.ui-text-display { font-size: var(--ui-text-display); font-weight: 500; line-height: 1.3; }
-.ui-text-title { font-size: var(--ui-text-title); font-weight: 500; line-height: 1.4; }
+.ui-text-display { font-size: var(--ui-text-display); font-weight: 500; line-height: 31px; }
+.ui-text-title { font-size: var(--ui-text-title); font-weight: 500; line-height: 24px; }
 .ui-text-heading { font-weight: 500; }
 .ui-text-reading { line-height: 1.75; overflow-wrap: anywhere; }
 .ui-text-note { color: var(--ui-muted); font-size: var(--ui-text-control); }
@@ -143,7 +143,7 @@
     cursor: var(--ui-cursor);
 }
 
-.ui-setting small { display: block; margin-top: 1px; color: var(--ui-muted); font-size: var(--ui-text-control); }
+.ui-setting small { display: block; color: var(--ui-muted); font-size: var(--ui-text-control); }
 /* The words end where the line above ends */
 .ui-setting > .ui-select[data-variant="plain"] { margin-right: -9px; }
 .ui-setting:has(:disabled:not(option)) { color: var(--ui-disabled); cursor: default; }
@@ -321,10 +321,11 @@
 .ui-field label { font-size: var(--ui-text-control); }
 .ui-field small { color: var(--ui-muted); font-size: var(--ui-text-small); }
 
+/* A field centers its text by itself, so a line height does not help. The 1 px below does, here and in the other fields */
 .ui-field input {
     width: 100%;
     height: 34px;
-    padding: 0 10px;
+    padding: 0 10px 1px;
     box-sizing: border-box;
     border: 1px solid var(--ui-outline);
     border-radius: calc(var(--ui-radius-control) * var(--ui-corner-scale));
@@ -429,7 +430,7 @@
     box-sizing: border-box;
     width: 100%;
     height: 34px;
-    padding: 0 32px 0 10px;
+    padding: 0 32px 1px 10px;
     border: 1px solid var(--ui-outline);
     border-radius: calc(var(--ui-radius-control) * var(--ui-corner-scale));
     corner-shape: squircle;
@@ -527,7 +528,7 @@
     min-width: 40px;
     max-width: 100%;
     height: 24px;
-    padding: 0 6px;
+    padding: 0 6px 1px;
     border: 0;
     background: none;
     field-sizing: content;
@@ -760,7 +761,7 @@
 .ui-search-dialog-top input {
     flex: 1;
     min-width: 0;
-    padding: 0;
+    padding: 0 0 1px;
     border: 0;
     outline: 0;
     background: none;
@@ -791,11 +792,11 @@
     gap: 16px;
     box-sizing: border-box;
     min-height: 36px;
-    padding: 7.5px 13px;
+    padding: 8px 13px;
     border-radius: calc(var(--ui-radius-control) * var(--ui-corner-scale));
     corner-shape: squircle;
     color: var(--ui-ink-soft);
-    font: var(--ui-text-body) / 21px var(--ui-font);
+    font: var(--ui-text-body) / var(--ui-line-control) var(--ui-font);
     overflow-wrap: anywhere;
     cursor: var(--ui-cursor);
     user-select: none;
@@ -974,6 +975,7 @@
     );
     color: light-dark(color-mix(in srgb, var(--color) 62%, black), color-mix(in srgb, var(--color) 55%, white));
     font-size: var(--ui-text-small);
+    line-height: 18px;
     white-space: nowrap;
 
     /* Keeps its width next to other things, and ends with an ellipsis only when it has no room at all */
@@ -1072,7 +1074,7 @@
     flex: none;
     align-self: flex-start;
     width: 18px;
-    height: 21px;
+    height: 20px;
     fill: none;
     stroke: var(--tone);
     stroke-width: 1.75;
@@ -2054,7 +2056,7 @@ span.ui-thumbnail { background: color-mix(in srgb, currentColor 13%, light-dark(
 /* Without buttons on the left, Send sits next to the text and stays at the bottom when it grows */
 .ui-composer[data-one-line="true"] { display: flex; flex-wrap: wrap; align-items: end; min-height: 0; padding: 7px; }
 .ui-composer[data-one-line="true"] .ui-file-list { width: 100%; margin: 0 1px 7px; }
-.ui-composer[data-one-line="true"] textarea { flex: 1; width: 0; margin: 4.5px 0; }
+.ui-composer[data-one-line="true"] textarea { flex: 1; width: 0; margin: 4px 0 5px; }
 .ui-composer[data-one-line="true"] .ui-composer-tools { margin-top: 0; }
 @media (pointer: coarse) {
     .ui-composer[data-one-line="true"] textarea { margin-block: 9.5px; }
@@ -2138,7 +2140,7 @@ span.ui-thumbnail { background: color-mix(in srgb, currentColor 13%, light-dark(
 .ui-request input {
     flex: 1;
     min-width: 0;
-    padding: 0 10px;
+    padding: 0 10px 1px;
     border: 0;
     outline: 0;
     background: none;
@@ -2764,7 +2766,7 @@ span.ui-thumbnail { background: color-mix(in srgb, currentColor 13%, light-dark(
 .ui-number input {
     appearance: textfield;
     width: 36px;
-    padding: 0;
+    padding: 0 0 1px;
     border: 0;
     outline: 0;
     background: transparent;
@@ -2868,7 +2870,7 @@ button.ui-photo-card-open { cursor: var(--ui-cursor); }
     gap: 10px;
     align-items: center;
     color: var(--ui-muted);
-    font: var(--ui-text-small) / 1.4 var(--ui-font);
+    font: var(--ui-text-small) / 17px var(--ui-font);
     font-variant-numeric: tabular-nums;
 }
 
@@ -3181,6 +3183,55 @@ button.ui-photo-card-open:active > img { opacity: .8; }
 @media (max-width: 520px) {
     .ui-shell .ui-shell-tools { padding-left: 8px; }
 }
+
+/* The browser puts text on whole pixels. 1.5 times 13 or 14 leaves half a pixel, and the text of
+   buttons and rows then sits almost 1 px too high or too low. 20 px leaves nothing to round */
+.ui-button,
+.ui-sidebar-item,
+.ui-setting,
+.ui-notice-content,
+.ui-select,
+.ui-options li,
+.ui-tag-field-tag,
+.ui-segmented button,
+.ui-checkbox,
+.ui-radios label,
+.ui-toast,
+.ui-toast button,
+.ui-file-card-open,
+.ui-full-top,
+.ui-side-panel-top,
+.ui-preview-top,
+.ui-crumbs,
+.ui-table td,
+.ui-table-open,
+.ui-selection,
+.ui-voice,
+.ui-sources-fold summary,
+.ui-item-open,
+.ui-item-actions,
+.ui-card header,
+.ui-card-open,
+.ui-text-note,
+.ui-field label,
+.ui-options p,
+.ui-mini-calendar-month,
+.ui-search-dialog-list small,
+.ui-search input,
+.ui-choice-other input,
+.ui-area,
+.ui-file-card,
+.ui-preview-none,
+.ui-steps > summary,
+.ui-steps ul,
+:is(.ui-ask, .ui-prose) dl,
+.ui-card > dl:not(.ui-stats),
+.ui-choices small,
+.ui-quote blockquote,
+.ui-item small,
+.ui-slider-named > :first-child,
+.ui-rating,
+.ui-shell-header { line-height: var(--ui-line-control); }
 
 @media (pointer: coarse) {
     .ui-button,

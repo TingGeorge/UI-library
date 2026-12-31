@@ -163,6 +163,7 @@ The only distances are `4, 8, 12, 16, 24, 36`:
 
 - Icons, text and numbers in one column start on the same line. For an icon, look at the edge of the stroke, not its box.
 - Icons and text are centered vertically.
+- One line of text in a button, field or row uses `line-height: var(--ui-line-control)` (20). With 1.5, half a pixel is left over, and the text sits almost 1 px too high or too low. This shows most with Chinese characters, which fill their whole square.
 - When a step or a state changes, buttons stay where they are. If the content above can grow, reserve the space, or put the buttons where they do not move. This rule beats “not too empty”.
 
 ## 5. Corners, lines and shadows
@@ -333,7 +334,7 @@ export function Distance({ name, value, isSelected = false, onClick }: DistanceP
     corner-shape: squircle;
     background: transparent;
     color: var(--ui-ink);
-    font: var(--ui-text-body) / 1.5 var(--ui-font);
+    font: var(--ui-text-body) / var(--ui-line-control) var(--ui-font);
     font-variant-numeric: tabular-nums;
     cursor: var(--ui-cursor);
 }
