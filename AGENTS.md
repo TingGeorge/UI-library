@@ -43,7 +43,7 @@ bun pm pack --destination releases
 Then, in the folder of the app, with the version it wrote:
 
 ```bash
-bun add ui-library@../UI-library/library/releases/ui-library-0.1.20.tgz
+bun add ui-library@../UI-library/library/releases/ui-library-0.1.21.tgz
 ```
 
 Agents only read the instructions of the project they work in. So copy this into the `AGENTS.md` of the app:
@@ -92,4 +92,4 @@ bun run dev
 
 Open http://127.0.0.1:8018 and look at the page you changed, and at the examples that use the component, at 1134 px and 390 px, in light and in dark. The button at the top right switches, and the examples follow it. After a change to shared styles, look at every page.
 
-`bun run package` raises the version and writes a new file to `library/releases/`. Update the version named in `README.md`, `AGENTS.md` and `library/README.md` when you do. Commit and push only when you are asked to.
+**Raise the version in the same pull request** whenever something in `library/src` changes, without asking first. Otherwise apps do not get the change. `bun run package` raises it and writes a new file to `library/releases/`. Update the version named in `README.md`, `AGENTS.md` and `library/README.md` too. Commit and push only when you are asked to.
