@@ -2,6 +2,9 @@ import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "./Icon";
 import { useWords } from "./words";
 
+/** Keeps the mark on the line of the word before it. */
+const FIXED_SPACE = "\u00a0";
+
 type CiteMarkProps = Omit<ComponentProps<"button">, "children" | "title"> & {
     number: number;
     /** Where it comes from. Only read out loud, because the mark shows just the number. */
@@ -22,16 +25,19 @@ export function CiteMark({
     const words = useWords();
 
     return (
-        <button
-            type="button"
-            className={`ui-cite ${className}`}
-            aria-label={words.source(number, title)}
-            aria-pressed={isOpen}
-            onClick={onOpen}
-            {...props}
-        >
-            {number}
-        </button>
+        <span className="ui-cite-box">
+            {FIXED_SPACE}
+            <button
+                type="button"
+                className={`ui-cite ${className}`}
+                aria-label={words.source(number, title)}
+                aria-pressed={isOpen}
+                onClick={onOpen}
+                {...props}
+            >
+                {number}
+            </button>
+        </span>
     );
 }
 

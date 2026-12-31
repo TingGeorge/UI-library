@@ -334,7 +334,7 @@ const isNarrow = useMediaQuery("(max-width: 1000px)");
 </div>
 ```
 
-Change its width with `style={{ width: 420 }}`. `title` has only one line, so write long names in the content. The `Pane` above is easier than your own scrolling: `<Panes><Pane><Page>…</Page></Pane><SidePanel … /></Panes>`.
+Keep the `SidePanel` in the page and change only `isOpen`, so it can slide out when it closes. Change its width with `style={{ width: 420 }}`. `title` has only one line, so write long names in the content. The `Pane` above is easier than your own scrolling: `<Panes><Pane><Page>…</Page></Pane><SidePanel … /></Panes>`.
 
 **Select text and edit it with AI.** The order is `SelectionTools` (tools for the selection), `RewriteMenu` (how to change it) and `ChangeReview` (before and after, and whether to replace). Put them in one container with `position: relative`, so they scroll with the text.
 

@@ -45,7 +45,8 @@
     display: grid;
     place-items: center;
     height: var(--ui-height-row);
-    border-radius: var(--ui-radius-control);
+    border-radius: calc(var(--ui-radius-control) * var(--ui-corner-scale));
+    corner-shape: squircle;
     background: var(--ui-well);
 }
 
@@ -86,7 +87,8 @@
     width: 28px;
     aspect-ratio: 1;
     border: 1px solid transparent;
-    border-radius: 5px;
+    border-radius: calc(5px * var(--ui-corner-scale));
+    corner-shape: squircle;
     font-size: var(--ui-text-small);
     font-variant-numeric: tabular-nums;
     line-height: 1;
@@ -101,7 +103,7 @@
     stroke-linejoin: round;
 }
 
-.seat-legend .seat-mark { width: 16px; border-radius: 4px; }
+.seat-legend .seat-mark { width: 16px; border-radius: calc(4px * var(--ui-corner-scale)); corner-shape: squircle; }
 .seat-legend .seat-mark svg { width: 12px; }
 
 /* The number of a seat shows when it is pointed at or picked, 140 of them at once would hide the plan */

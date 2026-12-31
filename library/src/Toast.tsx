@@ -1,9 +1,33 @@
-import { type ComponentProps, type ReactNode, useEffect, useEffectEvent, useRef, useState } from "react";
+import {
+    Children,
+    type ComponentProps,
+    Fragment,
+    type ReactNode,
+    useEffect,
+    useEffectEvent,
+    useRef,
+    useState,
+} from "react";
+import { Leaving } from "./Leaving";
 import { useWords } from "./words";
 
 /** Keep this on the page all the time. Screen readers only announce what appears inside it later. */
-export function ToastRegion({ className = "", ...props }: ComponentProps<"div">) {
-    return <div className={`ui-toasts ${className}`} role="status" {...props} />;
+export function ToastRegion({ className = "", children, ...props }: ComponentProps<"div">) {
+    const isEmpty = Children.toArray(children).length === 0;
+    const [wasEmpty, setWasEmpty] = useState(isEmpty);
+    const [round, setRound] = useState(0);
+
+    // The same message can come back while it still leaves. It is new then, so its time starts again
+    if (isEmpty !== wasEmpty) {
+        setWasEmpty(isEmpty);
+        setRound(isEmpty ? round : round + 1);
+    }
+
+    return (
+        <div className={`ui-toasts ${className}`} role="status" {...props}>
+            <Leaving>{!isEmpty && <Fragment key={round}>{children}</Fragment>}</Leaving>
+        </div>
+    );
 }
 
 type ToastProps = Omit<ComponentProps<"div">, "children"> & {

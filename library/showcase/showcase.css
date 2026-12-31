@@ -19,16 +19,16 @@ section + section { margin-top: 40px; }
 
 .colors { display: grid; flex: 1; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 16px; }
 .colors li { display: grid; gap: 2px; font-size: var(--ui-text-control); }
-.colors i { height: 44px; margin-bottom: 5px; border-radius: 7px; box-shadow: inset 0 0 0 1px light-dark(#0000000f, #ffffff1f); }
+.colors i { height: 44px; margin-bottom: 5px; border-radius: calc(7px * var(--ui-corner-scale)); corner-shape: squircle; box-shadow: inset 0 0 0 1px light-dark(#0000000f, #ffffff1f); }
 .sizes { flex: 1; }
 .sizes li { display: flex; align-items: baseline; justify-content: space-between; padding: 9px 0; }
 .sizes li + li { border-top: 1px solid var(--ui-line); }
-.radius { display: grid; place-items: center; width: 130px; height: 84px; border: 1px solid var(--ui-outline); }
+.radius { corner-shape: squircle; display: grid; place-items: center; width: 130px; height: 84px; border: 1px solid var(--ui-outline); }
 
 .rail { display: flex; flex-direction: column; gap: var(--ui-gap-row); width: 236px; padding: 12px;
-    border-radius: 10px; background: var(--ui-rail); box-sizing: border-box; }
+    border-radius: calc(10px * var(--ui-corner-scale)); corner-shape: squircle; background: var(--ui-rail); box-sizing: border-box; }
 .fields { display: grid; gap: 22px; width: min(360px, 100%); }
-.calendar { width: 236px; padding: 16px; border-radius: 10px; background: var(--ui-rail); box-sizing: border-box; }
+.calendar { width: 236px; padding: 16px; border-radius: calc(10px * var(--ui-corner-scale)); corner-shape: squircle; background: var(--ui-rail); box-sizing: border-box; }
 .menu { width: 190px; }
 .example .ui-popover { position-area: bottom span-right; }
 .example .ui-empty { flex: 1; }
@@ -39,12 +39,12 @@ section + section { margin-top: 40px; }
 .fixed { flex: none; }
 .example .ui-stack > .ui-segmented { align-self: start; }
 .filters-side { max-width: 220px; }
-.mist { width: 100%; height: 220px; border-radius: var(--ui-radius-panel); }
-.focus-demo { height: 460px; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-panel); }
+.mist { width: 100%; height: 220px; border-radius: calc(var(--ui-radius-panel) * var(--ui-corner-scale)); corner-shape: squircle; }
+.focus-demo { height: 460px; border: 1px solid var(--ui-line); border-radius: calc(var(--ui-radius-panel) * var(--ui-corner-scale)); corner-shape: squircle; }
 .ratings { width: min(320px, 100%); }
-.block { width: 28px; height: 28px; border-radius: 6px; background: var(--ui-pressed); }
-.panel-demo { display: flex; flex: 1; min-width: 0; min-height: 260px; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-panel); }
-.panes-demo { width: 100%; height: 420px; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-panel); }
+.block { width: 28px; height: 28px; border-radius: calc(6px * var(--ui-corner-scale)); corner-shape: squircle; background: var(--ui-pressed); }
+.panel-demo { display: flex; flex: 1; min-width: 0; min-height: 260px; border: 1px solid var(--ui-line); border-radius: calc(var(--ui-radius-panel) * var(--ui-corner-scale)); corner-shape: squircle; }
+.panes-demo { width: 100%; height: 420px; border: 1px solid var(--ui-line); border-radius: calc(var(--ui-radius-panel) * var(--ui-corner-scale)); corner-shape: squircle; }
 .panel-demo > div { flex: 1; min-width: 0; padding: 16px; }
 
 @media (max-width: 520px) {
@@ -56,7 +56,7 @@ section + section { margin-top: 40px; }
 .customized > div:not(.calendar) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 
 .swatches { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -8px; }
-.swatches button { display: grid; justify-items: center; gap: 6px; width: 58px; padding: 8px 0 6px; border: 0; border-radius: var(--ui-radius-control); background: transparent; color: var(--ui-muted); font: var(--ui-text-small) var(--ui-font); cursor: var(--ui-cursor); }
+.swatches button { display: grid; justify-items: center; gap: 6px; width: 58px; padding: 8px 0 6px; border: 0; border-radius: calc(var(--ui-radius-control) * var(--ui-corner-scale)); corner-shape: squircle; background: transparent; color: var(--ui-muted); font: var(--ui-text-small) var(--ui-font); cursor: var(--ui-cursor); }
 .swatches button:hover { background: var(--ui-hover-rail); }
 .swatches button:focus-visible { outline: 2px solid var(--ui-focus); }
 .swatches [aria-pressed="true"] { background: var(--ui-selected); color: var(--ui-ink); }

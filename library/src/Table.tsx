@@ -59,7 +59,8 @@ export function Table<Key extends string, Id extends string | number>({
     const words = useWords();
     const extraColumns = columns.slice(1);
     const hasActions = rows.some(({ actions }) => actions);
-    const areAllSelected = rows.length > 0 && rows.every(({ id }) => selectedIds.includes(id));
+    const selected = new Set(selectedIds);
+    const areAllSelected = rows.length > 0 && rows.every(({ id }) => selected.has(id));
 
     function changeSort(key: Key) {
         onSortChange?.({ key, isDescending: sort?.key === key && !sort.isDescending });
@@ -110,10 +111,10 @@ export function Table<Key extends string, Id extends string | number>({
                 </thead>
                 <tbody>
                     {rows.map(({ id, name, note, cells, actions, ...thumbnail }) => (
-                        <tr key={id} data-selected={selectedIds.includes(id)} data-opened={id === openId}>
+                        <tr key={id} data-selected={selected.has(id)} data-opened={id === openId}>
                             {onSelectedIdsChange && (
                                 <td className="ui-table-check">
-                                    <Checkbox checked={selectedIds.includes(id)} onChange={() => toggle(id)}>
+                                    <Checkbox checked={selected.has(id)} onChange={() => toggle(id)}>
                                         <span className="ui-unseen">{words.select(name)}</span>
                                     </Checkbox>
                                 </td>

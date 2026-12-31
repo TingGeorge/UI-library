@@ -20,7 +20,8 @@
         }
     },
     "sideEffects": [
-        "**/*.css"
+        "**/*.css",
+        "./src/index.ts"
     ],
     "scripts": {
         "dev": "vite",
