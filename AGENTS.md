@@ -74,6 +74,7 @@ Claude Code reads `CLAUDE.md` instead. Add one next to it with this single line:
 | `library/src` | The components. `index.ts` lists what is public, `tokens.css` holds the values and `components.css` the styles |
 | `library/showcase` | One page per topic, with every component |
 | `library/examples` | Example apps. They use the components the way an app would |
+| `library/compat` | The check that apps written for the version on `main` still work |
 
 **Before you change how something looks**, ask. Many details were chosen by eye, and what looks odd may be on purpose.
 
@@ -83,10 +84,19 @@ Claude Code reads `CLAUDE.md` instead. Add one next to it with this single line:
 - Add no dependencies. Text in components and in the showcase is English.
 - A new component also needs an export in `index.ts`, an example in the showcase and a row in `library/README.md`.
 
+**Keep old apps working.** An app that updates must not have to change its code.
+
+- Do not remove or rename a component, an option, a choice such as `variant="plain"`, a word in `Words` or a `--ui-` variable. Do not make an optional one required.
+- For a better name, add the new one and keep the old one working. Mark the old one with `/** @deprecated Use … */`, so that editors cross it out.
+- A callback keeps giving what it gave. A new kind of value needs a new callback or an option that turns it on.
+- `bun run compat` finds these. It cannot see behavior, so watch that yourself: what happens without an option, which key does what, and when a callback is called. New behavior that an app could notice needs an option that is off at first.
+- Only the owner decides to break something. Then raise the middle number, such as 0.1.22 to 0.2.0, and write in `library/README.md` what an app has to change.
+
 **Check your work** in `library/`:
 
 ```bash
 bun run typecheck
+bun run compat
 bun run dev
 ```
 

@@ -94,6 +94,7 @@ The showcase opens at http://127.0.0.1:8018, and the example apps at `/examples/
 |---|---|
 | `bun run dev` | Starts the showcase and the example apps |
 | `bun run typecheck` | Checks the types |
+| `bun run compat` | Checks that apps written for the version on `main` still work |
 | `bun run build` | Builds the package into `dist/` |
 | `bun run package` | Raises the version and writes the installable file |
 
